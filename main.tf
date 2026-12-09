@@ -16,5 +16,12 @@ resource "aws_datazone_glossary_term" "datazone_glossary_terms" {
       is_a       = term_relations.value.is_a
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

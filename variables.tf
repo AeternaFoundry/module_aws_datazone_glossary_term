@@ -13,6 +13,8 @@ Optional:
     - term_relations (block):
         - classifies (optional)
         - is_a (optional)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -27,6 +29,9 @@ EOT
       classifies = optional(set(string))
       is_a       = optional(set(string))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 
